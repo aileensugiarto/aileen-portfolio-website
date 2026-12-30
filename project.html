@@ -26,31 +26,6 @@
             background-color: #FAFAF8;
         }
 
-        .navbar {
-            margin: 0 auto;
-            width: 100%;
-            padding-top: 10px;
-            padding-bottom: 10px;
-            position: fixed;
-            z-index: 999;
-            background-color: #FAFAF8;
-        }
-
-        .navbar .container-fluid {
-            max-width: 1200px;
-        }
-
-        .navbar .nav-link {
-            font-family: inter;
-            color: #1a1a1a;
-            font-size: 15px;
-            font-weight: 500;
-        }
-
-        .navbar-nav {
-            gap: 10px;
-        }
-
         .main {
             max-width: 1200px;
             margin: 0 auto;
@@ -230,38 +205,10 @@
             height: 32px;
         }
 
-    
+
         /* ====================== RESPONSIVE ====================== */
         /* Tablets and smaller laptops */
         @media (max-width: 991px) {
-            .navbar {
-                padding: 8px 0;
-            }
-
-            .navbar .container-fluid {
-                padding-left: 15px !important;
-                padding-right: 15px !important;
-                flex-direction: column;
-                gap: 5px;
-            }
-
-            .navbar .container-fluid>a {
-                font-size: 14px;
-                font-weight: 700;
-            }
-
-            .navbar-nav {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 2px 15px;
-            }
-
-            .navbar .nav-link {
-                font-size: 13px;
-                padding: 3px 0;
-            }
-
             .main {
                 padding: 120px 30px 40px;
             }
@@ -322,35 +269,6 @@
 
         /* Mobile phones */
         @media (max-width: 767px) {
-
-            /* Navbar */
-            .navbar {
-                padding: 8px 0;
-            }
-
-            .navbar .container-fluid {
-                padding-left: 15px !important;
-                padding-right: 15px !important;
-                flex-direction: column;
-                gap: 5px;
-            }
-
-            .navbar .container-fluid>a {
-                font-size: 13px;
-                font-weight: 700;
-            }
-
-            .navbar-nav {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 2px 15px;
-            }
-
-            .navbar .nav-link {
-                font-size: 12px;
-                padding: 3px 0;
-            }
 
             /* Main content */
             .main {
@@ -439,34 +357,6 @@
 
         /* Very small phones */
         @media (max-width: 380px) {
-            .navbar {
-                padding: 8px 0;
-            }
-
-            .navbar .container-fluid {
-                padding-left: 15px !important;
-                padding-right: 15px !important;
-                flex-direction: column;
-                gap: 5px;
-            }
-
-            .navbar .container-fluid>a {
-                font-size: 13px;
-                font-weight: 700;
-            }
-
-            .navbar-nav {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 2px 12px;
-            }
-
-            .navbar .nav-link {
-                font-size: 11px;
-                padding: 3px 0;
-            }
-
             .main {
                 padding-left: 15px;
                 padding-right: 15px;
@@ -501,37 +391,24 @@
     </style>
 </head>
 
+<script>
+    fetch("navbar.html")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("navbar-container").innerHTML = data;
+        });
+
+    window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+
+        if (navbar) {
+            navbar.classList.toggle("scrolled", window.scrollY > 10);
+        }
+    });
+</script>
+
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid px-5">
-
-            <!-- Left -->
-            <a class="nav-link" href="index.html">Aileen B. Sugiarto</a>
-
-            <!-- Right -->
-            <ul class="navbar-nav">
-                <!-- <li class="nav-item">
-                    <a class="nav-link" href="index.html">Home</a>
-                </li> -->
-                <li class="nav-item">
-                    <a class="nav-link" href="project.html">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="experience.html">Experiences</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="education.html">Education</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="service.html">Services</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="contact.html">Contact</a>
-                </li>
-            </ul>
-
-        </div>
-    </nav>
+    <div id="navbar-container"></div>
 
     <main class="main">
         <h1 class="tab-title" id="tab-title"><span class="highlight" style="color: #2F5BEA;">All</span> Projects</h1>
@@ -677,7 +554,7 @@
                                 </div>
 
                                 <div class="carousel-item">
-                                    <img src="images/shichida-system3.png">
+                                    <img src="images/shichida3.png">
                                 </div>
                             </div>
 
@@ -1590,7 +1467,6 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
         const tabTitle = document.getElementById("tab-title");
         const tabs = document.querySelectorAll('[data-bs-toggle="tab"]');

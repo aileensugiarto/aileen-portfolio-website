@@ -1,0 +1,159 @@
+<style>
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar {
+        margin: 0 auto;
+        width: 100%;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        position: fixed;
+        z-index: 999;
+        background-color: #FAFAF8;
+        transition: 0.2s;
+    }
+
+    .navbar.scrolled {
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .navbar .container-fluid {
+        max-width: 1000px;
+    }
+
+    .navbar .nav-link {
+        font-family: inter;
+        color: #1a1a1a;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .navbar-nav {
+        gap: 10px;
+    }
+
+    /* ====================== RESPONSIVE ====================== */
+    /* Tablets and smaller laptops */
+    @media (max-width: 991px) {
+        .navbar {
+            padding: 8px 0;
+        }
+
+        .navbar .container-fluid {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .navbar .container-fluid>a {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .navbar-nav {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2px 15px;
+        }
+
+        .navbar .nav-link {
+            font-size: 14px;
+            padding: 3px 0;
+        }
+    }
+
+
+    /* Mobile phones */
+    @media (max-width: 767px) {
+
+        /* Navbar */
+        .navbar {
+            padding: 8px 0;
+        }
+
+        .navbar .container-fluid {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .navbar .container-fluid>a {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .navbar-nav {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2px 15px;
+        }
+
+        .navbar .nav-link {
+            font-size: 13px;
+            padding: 3px 0;
+        }
+    }
+
+
+    /* Very small phones */
+    @media (max-width: 380px) {
+        .navbar {
+            padding: 8px 0;
+        }
+
+        .navbar .container-fluid {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .navbar .container-fluid>a {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .navbar-nav {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2px 12px;
+        }
+
+        .navbar .nav-link {
+            font-size: 12px;
+            padding: 3px 0;
+        }
+    }
+</style>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-5">
+        <!-- Left -->
+        <a class="nav-link" href="index.html">Aileen B. Sugiarto</a>
+        <!-- Right -->
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="project.html">Projects</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="experience.html">Experiences</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="education.html">Education</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="service.html">Services</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+        </ul>
+    </div>
+</nav>

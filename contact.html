@@ -26,31 +26,6 @@
             background-color: #FAFAF8;
         }
 
-        .navbar {
-            margin: 0 auto;
-            width: 100%;
-            padding-top: 10px;
-            padding-bottom: 10px;
-            position: fixed;
-            z-index: 999;
-            background-color: #FAFAF8;
-        }
-
-        .navbar .container-fluid {
-            max-width: 1000px;
-        }
-
-        .navbar .nav-link {
-            font-family: inter;
-            color: #1a1a1a;
-            font-size: 15px;
-            font-weight: 500;
-        }
-
-        .navbar-nav {
-            gap: 10px;
-        }
-
         .main {
             max-width: 1000px;
             margin: 0 auto;
@@ -131,34 +106,6 @@
 
         /* ====================== RESPONSIVE ====================== */
         @media (max-width: 991px) {
-            .navbar {
-                padding: 8px 0;
-            }
-
-            .navbar .container-fluid {
-                padding-left: 15px !important;
-                padding-right: 15px !important;
-                flex-direction: column;
-                gap: 5px;
-            }
-
-            .navbar .container-fluid>a {
-                font-size: 14px;
-                font-weight: 700;
-            }
-
-            .navbar-nav {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 2px 15px;
-            }
-
-            .navbar .nav-link {
-                font-size: 13px;
-                padding: 3px 0;
-            }
-
             .main {
                 padding: 120px 30px 40px;
             }
@@ -204,34 +151,6 @@
 
         /* ====================== MOBILE ====================== */
         @media (max-width: 767px) {
-            .navbar {
-                padding: 8px 0;
-            }
-
-            .navbar .container-fluid {
-                padding-left: 15px !important;
-                padding-right: 15px !important;
-                flex-direction: column;
-                gap: 5px;
-            }
-
-            .navbar .container-fluid>a {
-                font-size: 13px;
-                font-weight: 700;
-            }
-
-            .navbar-nav {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 2px 15px;
-            }
-
-            .navbar .nav-link {
-                font-size: 12px;
-                padding: 3px 0;
-            }
-
             .main {
                 padding: 120px 20px 40px;
             }
@@ -285,14 +204,6 @@
 
         /* ====================== VERY SMALL PHONES ====================== */
         @media (max-width: 380px) {
-            .navbar-nav {
-                gap: 2px 12px;
-            }
-
-            .navbar .nav-link {
-                font-size: 11px;
-            }
-
             .main {
                 padding-left: 15px;
                 padding-right: 15px;
@@ -346,29 +257,24 @@
     </style>
 </head>
 
+<script>
+    fetch("navbar.html")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("navbar-container").innerHTML = data;
+        });
+
+    window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+
+        if (navbar) {
+            navbar.classList.toggle("scrolled", window.scrollY > 10);
+        }
+    });
+</script>
+
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid px-5">
-            <a href="index.html" class="nav-link">Aileen B. Sugiarto</a>
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="project.html">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="experience.html">Experiences</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="education.html">Education</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="service.html">Services</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="contact.html">Contact</a>
-                </li>
-            </ul>
-        </div>
-    </nav>
+    <div id="navbar-container"></div>    
 
     <main class="main">
         <h1 class="page-title"
