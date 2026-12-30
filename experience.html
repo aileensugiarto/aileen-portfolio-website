@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiences</title>
+
+    <!-- Space Grotesk + Inter + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <!-- Fontawsome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #FAFAF8;
+        }
+
+        .navbar {
+            margin: 0 auto;
+            width: 100%;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            position: fixed;
+            z-index: 999;
+            background-color: #FAFAF8;
+        }
+
+        .navbar .container-fluid {
+            max-width: 1000px;
+        }
+
+        .navbar .nav-link {
+            font-family: inter;
+            color: #1a1a1a;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .navbar-nav {
+            gap: 10px;
+        }
+
+        .main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-top: 110px;
+            padding-left: 50px;
+            padding-right: 50px;
+            padding-bottom: 50px;
+        }
+
+        .experience-container {
+            background-color: white;
+            padding: 34px 40px 34px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .top-row {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .company-logo {
+            width: 100px;
+            height: 100px;
+            border: 2px solid #E8EDFC;
+            border-radius: 10px;
+        }
+
+        .text-container {
+            margin-left: 15px;
+        }
+
+        .company-name {
+            font-family: space grotesk;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .type {
+            font-family: inter;
+            background-color: #E8EDFC;
+            color: #2F5BEA;
+            padding: 4px 14px 4px;
+            font-weight: 600;
+            border-radius: 100px;
+            font-size: 15px;
+        }
+
+        .period {
+            margin-top: 8px;
+            font-family: inter;
+            color: #6B6B6B;
+            font-weight: 500;
+        }
+
+        .experience-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .role-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .role {
+            font-family: Inter, sans-serif;
+            background-color: white;
+            color: #2F5BEA;
+            border: 2px solid #2F5BEA;
+            padding: 4px 10px 4px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* Carousel */
+        .experience-gallery {
+            width: 98%;
+            min-width: 0;
+            margin-left: auto;
+        }
+
+        .experience-gallery .carousel-inner {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1.5px solid #E2E0DA;
+        }
+
+        .experience-gallery .carousel-item {
+            height: 200px;
+        }
+
+        .experience-gallery .carousel-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .experience-gallery .carousel-item video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .experience-gallery .carousel-indicators {
+            bottom: -20px;
+            margin-bottom: 0;
+            gap: 5px;
+        }
+
+        .experience-gallery .carousel-indicators button {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: none;
+            background-color: #C8C8C8;
+            opacity: 1;
+            padding: 0;
+            transition: 0.2s;
+        }
+
+        .experience-gallery .carousel-indicators button.active {
+            background-color: #2F5BEA;
+            width: 20px;
+            border-radius: 10px;
+        }
+
+        .description p {
+            font-family: inter;
+            font-size: 15px;
+            color: #333;
+            text-align: justify;
+            max-height: 94px;
+            overflow-y: auto;
+            padding-right: 12px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            /* background-color: #fafafa; */
+            /* padding: 8px 15px 8px; */
+        }
+
+        .description p::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .description p::-webkit-scrollbar-track {
+            background-color: #d7e1ff;
+            border-radius: 10px;
+        }
+
+        .description p::-webkit-scrollbar-thumb {
+            background-color: #2F5BEA;
+            border-radius: 10px;
+        }
+
+
+        /* ====================== TABLET ====================== */
+        @media (max-width: 991px) {
+            .navbar {
+                padding: 8px 0;
+            }
+
+            .navbar .container-fluid {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .navbar .container-fluid>a {
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+            .navbar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 2px 15px;
+            }
+
+            .navbar .nav-link {
+                font-size: 13px;
+                padding: 3px 0;
+            }
+
+            .main {
+                padding: 120px 30px 40px;
+            }
+
+            .page-title {
+                font-size: 46px !important;
+            }
+
+            .page-phrase {
+                font-size: 14px;
+            }
+
+            /* Experience card */
+            .experience-container {
+                padding: 25px;
+            }
+
+            .experience-row {
+                gap: 15px;
+            }
+
+            .company-logo {
+                width: 75px;
+                height: 75px;
+            }
+
+            .text-container {
+                margin-left: 10px;
+            }
+
+            .company-name {
+                font-size: 22px;
+                margin-bottom: 6px;
+            }
+
+            .type {
+                font-size: 12px;
+                padding: 3px 10px;
+            }
+
+            .period {
+                font-size: 12px;
+                margin-top: 6px;
+            }
+
+            /* Keep two roles on the same row */
+            .role-list {
+                flex-wrap: nowrap;
+                gap: 5px;
+            }
+
+            .role {
+                font-size: 11px;
+                padding: 3px 7px;
+                border-width: 1.5px;
+                white-space: nowrap;
+            }
+
+            .role-container p,
+            .description span {
+                font-size: 17px !important;
+            }
+
+            /* Smaller carousel */
+            .experience-gallery {
+                width: 100%;
+            }
+
+            .experience-gallery .carousel-inner,
+            .experience-gallery .carousel-item {
+                height: 160px;
+            }
+
+            .experience-gallery .carousel-item img,
+            .experience-gallery .carousel-item video {
+                height: 160px;
+            }
+
+            .description p {
+                font-size: 13px;
+                max-height: 85px;
+            }
+        }
+
+
+        /* ====================== MOBILE ====================== */
+        @media (max-width: 767px) {
+            .navbar {
+                padding: 8px 0;
+            }
+
+            .navbar .container-fluid {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .navbar .container-fluid>a {
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .navbar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 2px 15px;
+            }
+
+            .navbar .nav-link {
+                font-size: 12px;
+                padding: 3px 0;
+            }
+
+            .main {
+                padding: 120px 20px 40px;
+            }
+
+            .page-title {
+                font-size: 38px !important;
+            }
+
+            .page-phrase {
+                font-size: 13px;
+            }
+
+            /* Change experience card to vertical layout */
+            .experience-container {
+                padding: 22px 18px;
+            }
+
+            .experience-row {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            /* Allow the children to be reordered */
+            .experience-info {
+                display: contents;
+            }
+
+            /* 1. Company information */
+            .top-row {
+                order: 1;
+                width: 100%;
+                align-items: center;
+                margin-bottom: 0;
+            }
+
+            .company-logo {
+                width: 70px;
+                height: 70px;
+                flex-shrink: 0;
+            }
+
+            .text-container {
+                margin-left: 12px;
+                min-width: 0;
+            }
+
+            .company-name {
+                font-size: 21px;
+                margin-bottom: 6px;
+            }
+
+            .type {
+                font-size: 12px;
+                padding: 3px 10px;
+            }
+
+            .period {
+                font-size: 12px;
+                margin-top: 6px;
+                margin-bottom: 0;
+            }
+
+            /* 2. Carousel below company information */
+            .experience-gallery {
+                order: 2;
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .experience-gallery .carousel-inner,
+            .experience-gallery .carousel-item {
+                height: 220px;
+            }
+
+            .experience-gallery .carousel-item img,
+            .experience-gallery .carousel-item video {
+                height: 220px;
+                object-fit: contain;
+                background-color: #f5f5f5;
+            }
+
+            /* 3. Job titles below carousel */
+            .role-container {
+                order: 3;
+                width: 100%;
+            }
+
+            .role-container p,
+            .description span {
+                font-size: 18px !important;
+            }
+
+            .role-list {
+                flex-wrap: wrap;
+            }
+
+            .role {
+                font-size: 12px;
+                padding: 4px 9px;
+            }
+
+            /* 4. Description */
+            .description {
+                margin-top: 15px;
+            }
+
+            .description p {
+                font-size: 13px;
+                /* max-height: none; */
+                /* overflow: visible; */
+                /* padding-right: 0; */
+                text-align: justify;
+                margin-bottom: 15px;
+                line-height: 1.45;
+            }
+
+            /* 5. Location */
+            .experience-container>div:last-child span {
+                font-size: 12px !important;
+                display: inline-block;
+            }
+        }
+
+
+        /* ====================== VERY SMALL PHONES ====================== */
+        @media (max-width: 380px) {
+            .navbar-nav {
+                gap: 2px 12px;
+            }
+
+            .navbar .nav-link {
+                font-size: 11px;
+            }
+
+            .main {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .page-title {
+                font-size: 32px !important;
+            }
+
+            .page-phrase {
+                font-size: 12px;
+                margin-bottom: 30px !important;
+            }
+
+            .experience-container {
+                padding: 18px 14px;
+            }
+
+            .company-logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .company-name {
+                font-size: 18px;
+            }
+
+            .period {
+                font-size: 11px;
+            }
+
+            .experience-gallery .carousel-inner,
+            .experience-gallery .carousel-item {
+                height: 190px;
+            }
+
+            .experience-gallery .carousel-item img,
+            .experience-gallery .carousel-item video {
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-5">
+            <a href="index.html" class="nav-link">Aileen B. Sugiarto</a>
+            <ul class="navbar-nav">
+                <!-- <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li> -->
+                <li class="nav-item">
+                    <a class="nav-link" href="project.html">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="experience.html">Experiences</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="education.html">Education</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="service.html">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <h1 class="page-title"
+            style="font-family: space grotesk; color: #2F5BEA; font-weight: 700; font-size: 56px; text-align: center; margin-bottom: 8px;">
+            <span style="color: #1a1a1a;">Work</span> Experiences
+        </h1>
+        <p class="page-phrase"
+            style="font-family: inter; text-align: center; font-weight: 500; color: #1a1a1a; margin-bottom: 40px;">
+            Discover my work experiences.</p>
+
+        <!-- SHICHIDA -->
+        <div class="experience-container mb-4">
+            <div class="experience-row">
+                <!-- LEFT SIDE -->
+                <div class="experience-info">
+                    <div class="top-row">
+                        <img src="images/shichida-logo.jpg" class="company-logo" alt="Shichida Logo">
+
+                        <div class="text-container">
+                            <h2 class="company-name">Shichida Surabaya</h2>
+                            <span class="type">
+                                <i class="fa-solid fa-clock me-1" style="font-size: 14px;"></i>
+                                Full-Time
+                            </span>
+                            <p class="period">January 2026 - Present</p>
+                        </div>
+                    </div>
+
+                    <div class="role-container">
+                        <p style="font-family: space grotesk; font-size: 20px; font-weight: 700; margin-bottom: 5px;">
+                            <i class="fa-solid fa-briefcase me-2" style="color: #2F5BEA;"></i>
+                            Job Titles
+                        </p>
+
+                        <div class="role-list">
+                            <span class="role">Early Childhood Educator</span>
+                            <span class="role">Full-Stack Web Developer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: CAROUSEL -->
+                <div class="experience-gallery">
+                    <div id="carouselShichida" class="carousel slide">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <video controls autoplay loop>
+                                    <source src="videos/flashcards.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/teach.jpg" alt="Experience photo">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/team.jpg" alt="Experience photo">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/shichida-system2.png">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/shichida1.png" alt="">
+                            </div>
+                        </div>
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselShichida" data-bs-slide-to="0" class="active"
+                                aria-current="true"></button>
+                            <button type="button" data-bs-target="#carouselShichida" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#carouselShichida" data-bs-slide-to="2"></button>
+                            <button type="button" data-bs-target="#carouselShichida" data-bs-slide-to="3"></button>
+                            <button type="button" data-bs-target="#carouselShichida" data-bs-slide-to="4"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="description">
+                <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                    <i class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>
+                    Description
+                </span>
+                <p>
+                    I am currently working as an Early Childhood Educator, teaching children aged 6 months to 6 years
+                    using the Shichida
+                    Method, which focuses on developing both the right and left brain to support children's overall
+                    growth and help them reach their fullest potential. Alongside my teaching responsibilities, I also
+                    work as a Full-Stack Web Developer, having developed Shichida Surabaya's company profile website and
+                    a full-stack administration system used across Shichida branches to manage student records, class
+                    schedules, teacher information, payments, and other administrative operations.
+                </p>
+            </div>
+
+            <div>
+                <span
+                    style="background-color: #F0EFEB; color: #555; padding: 6px 14px 6px 10px; font-family: inter; font-size: 15px; font-weight: 600; border-radius: 100px;">
+                    📍 Indonesia, Surabaya
+                </span>
+            </div>
+        </div>
+
+        <!-- TIMEDOOR -->
+        <div class="experience-container mb-4">
+            <div class="experience-row">
+                <!-- LEFT SIDE -->
+                <div class="experience-info">
+                    <div class="top-row">
+                        <img src="images/timedoor.jpg" class="company-logo" alt="Shichida Logo">
+
+                        <div class="text-container">
+                            <h2 class="company-name">Timedoor Academy</h2>
+                            <span class="type">
+                                <i class="fa-solid fa-clock me-1" style="font-size: 14px;"></i>
+                                Part-Time
+                            </span>
+                            <p class="period">August 2025 - November 2025</p>
+                        </div>
+                    </div>
+
+                    <div class="role-container">
+                        <p style="font-family: space grotesk; font-size: 20px; font-weight: 700; margin-bottom: 5px;">
+                            <i class="fa-solid fa-briefcase me-2" style="color: #2F5BEA;"></i>
+                            Job Title
+                        </p>
+
+                        <div class="role-list">
+                            <span class="role">Coding Instructor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: CAROUSEL -->
+                <div class="experience-gallery">
+                    <div id="carouselTimedoor" class="carousel slide">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="images/timedoor1.jpeg">
+                            </div>
+
+                            <div class="carousel-item">
+                                <img src="images/timedoor2.jpeg">
+                            </div>
+                        </div>
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselTimedoor" data-bs-slide-to="0" class="active"
+                                aria-current="true"></button>
+                            <button type="button" data-bs-target="#carouselTimedoor" data-bs-slide-to="1"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="description">
+                <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                    <i class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>
+                    Description
+                </span>
+                <p>
+                    Worked as a Part-Time Coding Instructor at Timedoor Academy, teaching students aged 4–18, from
+                    beginner to advanced levels. Guided students through various programming courses, including
+                    ScratchJr, Scratch, and Construct for creating interactive games; Python for exploring AI,
+                    developing games, and learning programming fundamentals; and Roblox Studio for building interactive
+                    games. Also taught web development using HTML, CSS, and JavaScript, as well as app development using
+                    MIT App Inventor and React Native.
+                </p>
+            </div>
+            <div>
+                <span
+                    style="background-color: #F0EFEB; color: #555; padding: 6px 14px 6px 10px; font-family: inter; font-size: 15px; font-weight: 600; border-radius: 100px;">
+                    📍 Indonesia, Surabaya
+                </span>
+            </div>
+        </div>
+
+        <!-- META ROBOTICS -->
+        <div class="experience-container mb-4">
+            <div class="experience-row">
+                <!-- LEFT SIDE -->
+                <div class="experience-info">
+                    <div class="top-row">
+                        <img src="images/metarobotics.jpg" class="company-logo" alt="Shichida Logo">
+
+                        <div class="text-container">
+                            <h2 class="company-name">Meta Robotics</h2>
+                            <span class="type">
+                                <i class="fa-solid fa-clock me-1" style="font-size: 14px;"></i>
+                                Part-Time
+                            </span>
+                            <p class="period">March 2025 - June 2025</p>
+                        </div>
+                    </div>
+
+                    <div class="role-container">
+                        <p style="font-family: space grotesk; font-size: 20px; font-weight: 700; margin-bottom: 5px;">
+                            <i class="fa-solid fa-briefcase me-2" style="color: #2F5BEA;"></i>
+                            Job Title
+                        </p>
+
+                        <div class="role-list">
+                            <span class="role">Robotics and Coding Instructor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: CAROUSEL -->
+                <div class="experience-gallery">
+                    <div id="carouselMetaRobotics" class="carousel slide">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="images/meta1.png">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/meta2.png">
+                            </div>
+                            <div class="carousel-item">
+                                <video controls>
+                                    <source src="videos/f1-car-keeshav.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video controls>
+                                    <source src="videos/lego-launcher-kai.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video controls>
+                                    <source src="videos/remote-car-controller-keagan.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video controls>
+                                    <source src="videos/spinning-basket-kayson.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <video controls>
+                                    <source src="videos/crane-kieran.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselMetaRobotics" data-bs-slide-to="0"
+                                class="active" aria-current="true"></button>
+                            <button type="button" data-bs-target="#carouselMetaRobotics" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#carouselMetaRobotics" data-bs-slide-to="2"></button>
+                            <button type="button" data-bs-target="#carouselMetaRobotics" data-bs-slide-to="3"></button>
+                            <button type="button" data-bs-target="#carouselMetaRobotics" data-bs-slide-to="4"></button>
+                            <button type="button" data-bs-target="#carouselMetaRobotics" data-bs-slide-to="5"></button>
+                            <button type="button" data-bs-target="#carouselMetaRobotics" data-bs-slide-to="6"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="description">
+                <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                    <i class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>
+                    Description
+                </span>
+                <p>
+                    At Meta Robotics Singapore, I taught robotics and coding to students aged 4–12 years old. I guided
+                    them through hands-on LEGO robotics activities, including building mechanical models using LEGO
+                    Power Functions and creating interactive robotic projects using LEGO WeDo and Scratch programming. I
+                    also taught students to create their own games using Scratch and ScratchJr.
+                </p>
+            </div>
+            <div>
+                <span
+                    style="background-color: #F0EFEB; color: #555; padding: 6px 14px 6px 10px; font-family: inter; font-size: 15px; font-weight: 600; border-radius: 100px;">
+                    📍 Singapore, Jurong East · Punggol · Novena · Katong
+                </span>
+            </div>
+        </div>
+
+        <!-- JOY WALTZ ACADEMY -->
+        <div class="experience-container">
+            <div class="experience-row">
+                <!-- LEFT SIDE -->
+                <div class="experience-info">
+                    <div class="top-row">
+                        <img src="images/joywaltz.jpg" class="company-logo" alt="Shichida Logo">
+
+                        <div class="text-container">
+                            <h2 class="company-name">Joy Waltz Academy</h2>
+                            <span class="type">
+                                <i class="fa-solid fa-clock me-1" style="font-size: 14px;"></i>
+                                Part-Time
+                            </span>
+                            <p class="period">April 2025 - June 2025</p>
+                        </div>
+                    </div>
+
+                    <div class="role-container">
+                        <p style="font-family: space grotesk; font-size: 20px; font-weight: 700; margin-bottom: 5px;">
+                            <i class="fa-solid fa-briefcase me-2" style="color: #2F5BEA;"></i>
+                            Job Title
+                        </p>
+
+                        <div class="role-list">
+                            <span class="role">Piano Teacher</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: CAROUSEL -->
+                <div class="experience-gallery">
+                    <div id="caoruselJoyWaltz" class="carousel slide">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <video controls>
+                                    <source src="videos/isaac-koh.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/isaac.png">
+                            </div>
+                        </div>
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#caoruselJoyWaltz" data-bs-slide-to="0" class="active"
+                                aria-current="true"></button>
+                            <button type="button" data-bs-target="#caoruselJoyWaltz" data-bs-slide-to="1"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="description">
+                <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                    <i class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>
+                    Description
+                </span>
+                <p>
+                    As a Piano Teacher at Joy Waltz Academy Singapore, I taught beginner piano lessons to young children
+                    aged 3–8 years old. I introduced students to basic piano techniques, music fundamentals, and simple
+                    songs, guiding them through beginner-level piano pieces while helping them develop their musical
+                    skills and confidence. I also hold an ABRSM Grade 8 piano qualification.
+                </p>
+            </div>
+            <div>
+                <span
+                    style="background-color: #F0EFEB; color: #555; padding: 6px 14px 6px 10px; font-family: inter; font-size: 15px; font-weight: 600; border-radius: 100px;">
+                    📍 Singapore, Northshore Plaza
+                </span>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

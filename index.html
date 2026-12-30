@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aileen's Portfolio</title>
+
+    <!-- Space Grotesk + Inter + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <!-- Fontawsome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #FAFAF8;
+        }
+
+        .main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-top: 50px;
+            padding-left: 50px;
+            padding-right: 50px;
+            padding-bottom: 50px;
+        }
+
+        .role {
+            font-family: inter;
+            background-color: white;
+            color: #2F5BEA;
+            border: 2px solid #2F5BEA;
+            padding: 6px 10px 6px 10px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        .about {
+            margin-top: 30px;
+            font-family: inter;
+            background-color: white;
+            max-width: 100%;
+            padding: 24px 40px 30px 34px;
+            border-radius: 10px;
+            /* offset-x | offset-y | blur-radius | spread-radius | color */
+            box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .lanyard-container {
+            width: 100%;
+            height: 450px;
+            position: relative;
+            overflow: visible;
+            margin-top: -50px;
+        }
+
+        .lanyard-frame {
+            width: 100%;
+            height: calc(100% + 50px);
+            border: none;
+            background: transparent;
+        }
+
+        .explore {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .explore .button {
+            text-decoration: none;
+            background-color: #2F5BEA;
+            color: white;
+            padding: 4px 20px 4px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 100px;
+            transition: 0.2s;
+        }
+
+        .explore .button:hover {
+            background-color: #2346BD;
+        }
+
+        .pages {
+            margin-top: 30px;
+            background-color: white;
+            padding: 32px 34px 32px 34px;
+            box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        .pages .page-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .pages .page-row a {
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid #E2E0DA;
+            border-radius: 10px;
+            padding: 20px 0 20px;
+            width: 180px;
+            transition: 0.2s;
+        }
+
+        .pages .page-row i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #2F5BEA;
+            background-color: #E8EDFC;
+            padding: 20px;
+            width: 75px;
+            border-radius: 100px;
+        }
+
+        .pages .page-row span {
+            color: #1A1A1A;
+            font-weight: bold;
+            font-family: space grotesk;
+            font-size: 15px;
+        }
+
+        .page-row a:hover {
+            background-color: #1B1E26;
+        }
+
+        .page-row a:hover span {
+            color: white;
+        }
+
+        .page-row a:hover i {
+            background-color: #2F5BEA;
+            color: #E8EDFC;
+        }
+
+
+        /* =========================
+        RESPONSIVE DESIGN
+        ========================= */
+
+        /* Tablets and smaller laptops */
+        @media (max-width: 991px) {
+            .main {
+                padding: 40px 30px;
+            }
+
+            .main>.row {
+                align-items: center;
+            }
+
+            .main h1 {
+                font-size: 46px !important;
+            }
+
+            .role-container {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .role {
+                font-size: 13px;
+                margin-right: 0;
+            }
+
+            .about {
+                padding: 24px;
+            }
+
+            .about h2 {
+                font-size: 28px !important;
+            }
+
+            .lanyard-container {
+                height: 400px;
+                margin-top: 0;
+            }
+
+            .pages {
+                padding: 28px 24px;
+            }
+
+            .pages .page-row {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .pages .page-row a {
+                width: 150px;
+            }
+        }
+
+
+        /* Mobile phones */
+        @media (max-width: 575px) {
+            .main {
+                padding: 30px 18px;
+            }
+
+            .main h1 {
+                font-size: 38px !important;
+                margin-bottom: 18px !important;
+            }
+
+            .role-container {
+                gap: 8px;
+            }
+
+            .role {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+
+            .about {
+                margin-top: 22px;
+                padding: 22px 20px;
+            }
+
+            .about h2 {
+                font-size: 26px !important;
+            }
+
+            .about p {
+                font-size: 14px;
+                text-align: left !important;
+                line-height: 1.7;
+            }
+
+            .about>span {
+                font-size: 16px !important;
+            }
+
+            .explore {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .explore .button {
+                font-size: 13px;
+                padding: 7px 16px;
+            }
+
+            .lanyard-container {
+                height: 390px;
+                margin-top: 10px;
+            }
+
+            .pages {
+                margin-top: 20px;
+                padding: 24px 16px;
+            }
+
+            .pages h3 {
+                font-size: 26px !important;
+                margin-bottom: 18px !important;
+            }
+
+            .pages .page-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .pages .page-row a {
+                width: 100%;
+                padding: 18px 8px;
+            }
+
+            .pages .page-row i {
+                font-size: 23px;
+                width: 65px;
+                padding: 18px;
+                margin-bottom: 8px;
+            }
+
+            .pages .page-row span {
+                font-size: 13px;
+            }
+
+            /* Make the last card centered */
+            .pages .page-row a:last-child {
+                grid-column: 1 / -1;
+                width: calc(50% - 6px);
+                justify-self: center;
+            }
+        }
+
+
+        /* Very small phones */
+        @media (max-width: 360px) {
+            .main {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .main h1 {
+                font-size: 32px !important;
+            }
+
+            .role {
+                font-size: 11px;
+            }
+
+            .about {
+                padding: 18px 16px;
+            }
+
+            .explore .button {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="main">
+        <div class="row g-2">
+            <div class="col-lg-7">
+                <h1
+                    style="font-family: space grotesk; font-size: 56px; font-weight: 700; margin-bottom: 15px; color: #1a1a1a;">
+                    Hello, I'm <span style="color: black;">Aileen</span> </h1>
+
+                <div class="role-container">
+                    <span class="role">Full-Stack Web Developer</span>
+                    <span class="role">Early Childhood Educator</span>
+                </div>
+
+
+                <div class="about">
+                    <h2 style="color: #1A1A1A; font-weight: 700; font-size: 32px; font-family: space grotesk;">About Me
+                    </h2>
+                    <p style="color: #333; text-align: justify; margin-bottom: 20px;">
+                        Hi, I'm Aileen B. Sugiarto.
+                        I'm a full-stack web developer and early childhood educator with a passion for building
+                        websites, creating fun digital projects, and helping children learn and grow.
+                    </p>
+
+                    <span style="font-size: 18px; font-weight: 700; font-family: space grotesk;"><i
+                            class="fa-solid fa-briefcase me-2" style="color: #B5502F;"></i>Explore My Work</span>
+                    <div class="explore">
+                        <a href="experience.html" class="button">Experiences <span class="ms-1">↗</span></a>
+                        <a href="project.html" class="button">Projects <span class="ms-1">↗</span></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="lanyard-container">
+                    <iframe src="lanyard.html" title="Interactive ID Lanyard" class="lanyard-frame">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="pages">
+            <h3
+                style="color: #1A1A1A; font-weight: 700; font-size: 32px; font-family: space grotesk; margin-bottom: 20px;">
+                Explore</h3>
+            <div class="page-row">
+                <a href="project.html">
+                    <i class="fa-solid fa-folder-open"></i><br>
+                    <span>[Projects]</span>
+                </a>
+                <a href="experience.html">
+                    <i class="fa-solid fa-briefcase"></i><br>
+                    <span>[Experiences]</span>
+                </a>
+                <a href="education.html">
+                    <i class="fa-solid fa-graduation-cap"></i><br>
+                    <span>[Education]</span>
+                </a>
+                <a href="service.html">
+                    <i class="fa-solid fa-laptop-code"></i><br>
+                    <span>[Services]</span>
+                </a>
+                <a href="contact.html">
+                    <i class="fa-solid fa-phone"></i><br>
+                    <span>[Contact]</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

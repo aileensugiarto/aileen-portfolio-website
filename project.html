@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+
+    <!-- Space Grotesk + Inter + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <!-- Fontawsome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #FAFAF8;
+        }
+
+        .navbar {
+            margin: 0 auto;
+            width: 100%;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            position: fixed;
+            z-index: 999;
+            background-color: #FAFAF8;
+        }
+
+        .navbar .container-fluid {
+            max-width: 1200px;
+        }
+
+        .navbar .nav-link {
+            font-family: inter;
+            color: #1a1a1a;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .navbar-nav {
+            gap: 10px;
+        }
+
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 110px;
+            padding-left: 50px;
+            padding-right: 50px;
+            padding-bottom: 50px;
+        }
+
+        .tabs {
+            border: none !important;
+            font-family: Inter, sans-serif;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .tabs .nav-link {
+            color: #888;
+            font-size: 17px;
+            font-weight: 500;
+            text-transform: lowercase;
+            padding: 0;
+            border: none !important;
+            border-radius: 0;
+            background: transparent !important;
+            transition: 0.2s;
+        }
+
+        .tabs .nav-link:hover {
+            color: #1a1a1a;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .tabs .nav-link.active {
+            color: #1a1a1a !important;
+            background: transparent !important;
+            border: none !important;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .tab-title {
+            color: #1a1a1a;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 56px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #2F5BEA;
+        }
+
+        .project-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .project-container {
+            background-color: white;
+            padding: 30px 40px 34px;
+            box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            width: 580px;
+        }
+
+        .project-title {
+            font-family: space grotesk;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .carousel-inner {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .carousel-item {
+            width: 100%;
+            height: 200px;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .project-carousel {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .project-carousel .carousel-inner {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1.5px solid #E2E0DA;
+        }
+
+        .project-carousel .carousel-indicators {
+            position: absolute;
+            bottom: -20px;
+            margin-bottom: 0;
+            gap: 5px;
+        }
+
+        .project-carousel .carousel-indicators button {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: none;
+            background-color: #C8C8C8;
+            opacity: 1;
+            padding: 0;
+            transition: 0.2s;
+        }
+
+        .project-carousel .carousel-indicators button.active {
+            background-color: #2F5BEA;
+            width: 20px;
+            border-radius: 10px;
+        }
+
+        .project-desc {
+            font-family: inter;
+            color: #333;
+            text-align: justify;
+            font-size: 15px;
+            max-height: 102px;
+            overflow-y: auto;
+            padding-right: 12px;
+            margin-top: 10px;
+            background-color: #f3f6ff;
+            padding: 8px 15px 8px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .project-desc::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .project-desc::-webkit-scrollbar-track {
+            background: #d7e1ff;
+            border-radius: 10px;
+        }
+
+        .project-desc::-webkit-scrollbar-thumb {
+            background: #2F5BEA;
+            border-radius: 10px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .tech-stack button {
+            border: 0;
+            background-color: transparent;
+            padding: 0;
+        }
+
+        .tech-stack .image {
+            width: 32px;
+            height: 32px;
+        }
+
+    
+        /* ====================== RESPONSIVE ====================== */
+        /* Tablets and smaller laptops */
+        @media (max-width: 991px) {
+            .navbar {
+                padding: 8px 0;
+            }
+
+            .navbar .container-fluid {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .navbar .container-fluid>a {
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+            .navbar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 2px 15px;
+            }
+
+            .navbar .nav-link {
+                font-size: 13px;
+                padding: 3px 0;
+            }
+
+            .main {
+                padding: 120px 30px 40px;
+            }
+
+            .tab-title {
+                font-size: 46px;
+            }
+
+            .tabs {
+                gap: 22px;
+                margin-bottom: 30px;
+            }
+
+            .tabs .nav-link {
+                font-size: 15px;
+            }
+
+            .project-row {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .project-container {
+                width: 100%;
+                flex: none;
+                padding: 22px 18px;
+            }
+
+            .project-title {
+                font-size: 24px;
+            }
+
+            /* Project image carousel */
+            .project-carousel {
+                margin-bottom: 30px;
+            }
+
+            .project-carousel .carousel-inner,
+            .project-carousel .carousel-item,
+            .project-carousel .carousel-item img {
+                height: 320px;
+            }
+
+            .project-carousel .carousel-item img {
+                object-fit: cover;
+            }
+
+            .project-desc {
+                font-size: 14px;
+            }
+
+            .tech-stack {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+
+
+        /* Mobile phones */
+        @media (max-width: 767px) {
+
+            /* Navbar */
+            .navbar {
+                padding: 8px 0;
+            }
+
+            .navbar .container-fluid {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .navbar .container-fluid>a {
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .navbar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 2px 15px;
+            }
+
+            .navbar .nav-link {
+                font-size: 12px;
+                padding: 3px 0;
+            }
+
+            /* Main content */
+            .main {
+                padding: 120px 20px 40px;
+            }
+
+            .tab-title {
+                font-size: 38px;
+                margin-bottom: 22px;
+            }
+
+            /* Category tabs */
+            .tabs {
+                gap: 15px;
+                flex-wrap: wrap;
+                margin-bottom: 28px;
+            }
+
+            .tabs .nav-link {
+                font-size: 14px;
+            }
+
+            /* Project cards */
+            .project-row {
+                flex-direction: column;
+                gap: 18px;
+                margin-bottom: 18px;
+            }
+
+            .project-container {
+                width: 100%;
+                flex: none;
+                padding: 22px 18px;
+            }
+
+            .project-title {
+                font-size: 23px;
+                margin-bottom: 16px;
+            }
+
+            /* Project image carousel */
+            .project-carousel {
+                margin-bottom: 30px;
+            }
+
+            .project-carousel .carousel-inner,
+            .project-carousel .carousel-item,
+            .project-carousel .carousel-item img {
+                height: 200px;
+            }
+
+            .project-carousel .carousel-item img {
+                object-fit: cover;
+            }
+
+            /* Description */
+            .project-desc {
+                font-size: 13px;
+                margin-bottom: 18px;
+                /* max-height: none; */
+                line-height: 1.45;
+            }
+
+            /* Section headings */
+            .project-container>span {
+                font-size: 17px !important;
+            }
+
+            /* Tech stack */
+            .tech-stack {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .tech-stack .image {
+                width: 29px;
+                height: 29px;
+            }
+
+            /* Remove empty placeholder cards */
+            .project-container[style*="background-color: transparent"] {
+                display: none;
+            }
+        }
+
+
+        /* Very small phones */
+        @media (max-width: 380px) {
+            .navbar {
+                padding: 8px 0;
+            }
+
+            .navbar .container-fluid {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .navbar .container-fluid>a {
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .navbar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 2px 12px;
+            }
+
+            .navbar .nav-link {
+                font-size: 11px;
+                padding: 3px 0;
+            }
+
+            .main {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .tab-title {
+                font-size: 32px;
+            }
+
+            .tabs {
+                gap: 12px;
+            }
+
+            .tabs .nav-link {
+                font-size: 13px;
+            }
+
+            .project-container {
+                padding: 18px 15px;
+            }
+
+            .project-title {
+                font-size: 21px;
+            }
+
+            .project-carousel .carousel-inner,
+            .project-carousel .carousel-item,
+            .project-carousel .carousel-item img {
+                height: 155px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-5">
+
+            <!-- Left -->
+            <a class="nav-link" href="index.html">Aileen B. Sugiarto</a>
+
+            <!-- Right -->
+            <ul class="navbar-nav">
+                <!-- <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li> -->
+                <li class="nav-item">
+                    <a class="nav-link" href="project.html">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="experience.html">Experiences</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="education.html">Education</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="service.html">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <main class="main">
+        <h1 class="tab-title" id="tab-title"><span class="highlight" style="color: #2F5BEA;">All</span> Projects</h1>
+
+        <!-- TABS -->
+        <ul class="nav tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all-tab-pane"
+                    type="button" role="tab" aria-controls="all-tab-pane" aria-selected="true">
+                    [All]
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="real-world-tab" data-bs-toggle="tab" data-bs-target="#real-world-tab-pane"
+                    type="button" role="tab" aria-controls="real-world-tab-pane" aria-selected="false">
+                    [Real-World]
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal-tab-pane"
+                    type="button" role="tab" aria-controls="personal-tab-pane" aria-selected="false">
+                    [Personal]
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="fun-tab" data-bs-toggle="tab" data-bs-target="#fun-tab-pane" type="button"
+                    role="tab" aria-controls="fun-tab-pane" aria-selected="false">
+                    [Fun]
+                </button>
+            </li>
+        </ul>
+
+        <!-- TAB CONTENT -->
+        <div class="tab-content" id="myTabContent">
+            <!-- ALL PROJECTS TAB -->
+            <div class="tab-pane show active" id="all-tab-pane" role="tabpanel" aria-labelledby="all-tab" tabindex="0">
+                <div class="project-row mb-4">
+                    <!-- SHICHIDA ADMINISTRATION SYSTEM -->
+                    <div class="project-container">
+                        <h3 class="project-title">Full-Stack Administration System</h3>
+
+                        <div id="carouselAll_AdminSystem" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/shichida-system1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system2.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system3.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system4.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system5.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system6.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselAll_AdminSystem" data-bs-slide-to="0"
+                                    class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselAll_AdminSystem"
+                                    data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#carouselAll_AdminSystem"
+                                    data-bs-slide-to="2"></button>
+                                <button type="button" data-bs-target="#carouselAll_AdminSystem"
+                                    data-bs-slide-to="3"></button>
+                                <button type="button" data-bs-target="#carouselAll_AdminSystem"
+                                    data-bs-slide-to="4"></button>
+                                <button type="button" data-bs-target="#carouselAll_AdminSystem"
+                                    data-bs-slide-to="5"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A full-stack web-based admin system developed to streamline the management of Shichida's
+                            daily operations. The system centralizes student and teacher records, class schedules,
+                            payments, and other administrative data in one platform, making it easier to manage and
+                            access information efficiently.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Python">
+                                <img class="image" src="images/python.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Flask">
+                                <img class="image" src="images/flask.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="MySQL">
+                                <img class="image" src="images/sql.png">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SHICHIDA COMPANY PROFILE -->
+                    <div class="project-container">
+                        <h3 class="project-title">Shichida Company Profile</h3>
+
+                        <div id="carouselAll_ShichidaCompanyProfile" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/shichida1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida2.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system3.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselAll_ShichidaCompanyProfile"
+                                    data-bs-slide-to="0" class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselAll_ShichidaCompanyProfile"
+                                    data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#carouselAll_ShichidaCompanyProfile"
+                                    data-bs-slide-to="2"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>
+                            Project Description
+                        </span>
+                        <p class="project-desc">
+                            A company profile website designed and developed for Shichida Surabaya to establish its
+                            online presence. The website introduces the organization, presents its educational programs
+                            and services, and provides visitors with essential company information through a clean and
+                            user-friendly interface.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-row mb-4">
+                    <!-- TRUCK COMPANY PROFILE -->
+                    <div class="project-container">
+                        <h3 class="project-title">Truck Company Profile</h3>
+
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>
+                            Project Description
+                        </span>
+                        <p class="project-desc">
+                            A company profile website developed for a trucking business to showcase its
+                            transportation services, introduce its trucks, and provide essential company
+                            information. The website features a user-friendly interface that allows visitors to easily
+                            explore the website.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- E-COMMERCE PLATFORM -->
+                    <div class="project-container">
+                        <h3 class="project-title">E-Commerce Platform</h3>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A full-stack e-commerce platform developed as a final-year project for buying and selling
+                            fruits and vegetables. The platform features separate buyer and seller portals,
+                            allowing customers to browse products, add items to their cart, place orders, make payments,
+                            and arrange deliveries. Sellers can manage their product listings and handle customer orders
+                            through a dedicated dashboard.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Python">
+                                <img class="image" src="images/python.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Flask">
+                                <img class="image" src="images/flask.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="MySQL">
+                                <img class="image" src="images/sql.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-row mb-4">
+                    <!-- INVENTORY MANAGEMENT SYSTEM -->
+                    <div class="project-container">
+                        <h3 class="project-title">Inventory Management System</h3>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A web-based inventory management system developed using React.js and Express.js to simplify
+                            product and inventory operations. The system allows users to add, edit, and delete product
+                            records, while providing a report page to monitor inventory data. React.js handles the
+                            frontend interface, while Express.js powers the backend APIs and CRUD operations.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="React JS">
+                                <img class="image" src="images/react.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="Express JS">
+                                <img class="image" src="images/express-js.png">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AFFILIATE WEBSITE -->
+                    <div class="project-container">
+                        <h3 class="project-title" style="margin-bottom: 10px;">Affiliate Product Website</h3>
+
+                        <div style="margin-bottom: 20px;">
+                            <span
+                                style="font-size: 15.5px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                                <i class="fa-solid fa-gamepad me-1" style="color: #2F5BEA;"></i>
+                                Want to visit?
+                            </span>
+                            <a href="https://yeeehaul.vercel.app/" target="_blank"
+                                style="font-weight: 500; font-family: inter; font-size: 15px;">
+                                Click here
+                            </a>
+                        </div>
+
+                        <div id="carouselAll_Affiliate" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/affiliate1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/affiliate2.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselAll_Affiliate" data-bs-slide-to="0"
+                                    class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselAll_Affiliate"
+                                    data-bs-slide-to="1"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A simple affiliate product showcase website designed to display
+                            products in one place. Users can browse available products and visit product
+                            detail pages to view descriptions and access affiliate links to purchase them. The website
+                            features a clean and straightforward interface for an easy browsing experience.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="project-row">
+                    <!-- DIGITAL FLOWER BOUQUET -->
+                    <div class="project-container">
+                        <h3 class="project-title" style="margin-bottom: 10px;">Digital Flower Bouquet</h3>
+
+                        <div style="margin-bottom: 20px;">
+                            <span
+                                style="font-size: 15.5px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                                <i class="fa-solid fa-gamepad me-1" style="color: #2F5BEA;"></i>
+                                Want to try?
+                            </span>
+                            <a href="https://bouquet4youu.vercel.app/" target="_blank"
+                                style="font-weight: 500; font-family: inter; font-size: 15px;">
+                                Click here
+                            </a>
+                        </div>
+
+                        <div id="carouselAll_Bouquet" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/bouquet1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/bouquet2.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/bouquet3.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselAll_Bouquet" data-bs-slide-to="0"
+                                    class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselAll_Bouquet"
+                                    data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#carouselAll_Bouquet"
+                                    data-bs-slide-to="2"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            An interactive website that allows users to create personalized digital flower bouquets.
+                            Users can customize their bouquets by choosing different flowers, write a
+                            message on a card, and share their creations with someone through
+                            a unique link.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- WHACK A PIMPLE -->
+                    <div class="project-container">
+                        <h3 class="project-title" style="margin-bottom: 10px;">Whack-A-Pimple</h3>
+
+                        <div style="margin-bottom: 20px;">
+                            <span
+                                style="font-size: 15.5px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                                <i class="fa-solid fa-gamepad me-1" style="color: #2F5BEA;"></i>
+                                Want to try?
+                            </span>
+                            <a href="https://whack-a-pimple.vercel.app/" target="_blank"
+                                style="font-weight: 500; font-family: inter; font-size: 15px;">
+                                Click here
+                            </a>
+                        </div>
+
+                        <div id="carouselAll_Whack" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/whack1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/whack2.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselAll_Whack" data-bs-slide-to="0"
+                                    class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselAll_Whack" data-bs-slide-to="1"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A fun browser-based arcade game inspired by the classic Whack-a-Mole concept.
+                            Players earn points by popping pimples, which require two hits, and blackheads, which only
+                            need one.
+                            However, players must avoid the ducks, as hitting one will end the game.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- REAL-WORLD PROJECTS TAB -->
+            <div class="tab-pane show" id="real-world-tab-pane" role="tabpanel" aria-labelledby="real-world-tab"
+                tabindex="0">
+
+                <!-- PROJECT ROW -->
+                <div class="project-row mb-4">
+                    <!-- SHICHIDA ADMINISTRATION SYSTEM -->
+                    <div class="project-container">
+                        <h3 class="project-title">Full-Stack Administration System</h3>
+
+                        <div id="carouselRealWorld_AdminSystem" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/shichida-system1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system2.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system3.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system4.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system5.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system6.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselRealWorld_AdminSystem"
+                                    data-bs-slide-to="0" class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselRealWorld_AdminSystem"
+                                    data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#carouselRealWorld_AdminSystem"
+                                    data-bs-slide-to="2"></button>
+                                <button type="button" data-bs-target="#carouselRealWorld_AdminSystem"
+                                    data-bs-slide-to="3"></button>
+                                <button type="button" data-bs-target="#carouselRealWorld_AdminSystem"
+                                    data-bs-slide-to="4"></button>
+                                <button type="button" data-bs-target="#carouselRealWorld_AdminSystem"
+                                    data-bs-slide-to="5"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A full-stack web-based admin system developed to streamline the management of Shichida's
+                            daily operations. The system centralizes student and teacher records, class schedules,
+                            payments, and other administrative data in one platform, making it easier to manage and
+                            access information efficiently.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Python">
+                                <img class="image" src="images/python.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Flask">
+                                <img class="image" src="images/flask.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="MySQL">
+                                <img class="image" src="images/sql.png">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SHICHIDA COMPANY PROFILE -->
+                    <div class="project-container">
+                        <h3 class="project-title">Shichida Company Profile</h3>
+
+                        <div id="carouselRealWorld_ShichidaCompanyProfile" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/shichida1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida2.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/shichida-system3.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselRealWorld_ShichidaCompanyProfile"
+                                    data-bs-slide-to="0" class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselRealWorld_ShichidaCompanyProfile"
+                                    data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#carouselRealWorld_ShichidaCompanyProfile"
+                                    data-bs-slide-to="2"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>
+                            Project Description
+                        </span>
+                        <p class="project-desc">
+                            A company profile website designed and developed for Shichida Surabaya to establish its
+                            online presence. The website introduces the organization, presents its educational programs
+                            and services, and provides visitors with essential company information through a clean and
+                            user-friendly interface.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT ROW -->
+                <div class="project-row">
+                    <!-- TRUCK COMPANY PROFILE -->
+                    <div class="project-container">
+                        <h3 class="project-title">Truck Company Profile</h3>
+
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>
+                            Project Description
+                        </span>
+                        <p class="project-desc">
+                            A company profile website developed for a trucking business to showcase its
+                            transportation services, introduce its trucks, and provide essential company
+                            information. The website features a user-friendly interface that allows visitors to easily
+                            explore the website.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Plcaed for Good Spacing ONLY -->
+                    <div class="project-container" style="background-color: transparent; box-shadow: none;">
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- PERSONAL PROJECTS TAB -->
+            <div class="tab-pane show" id="personal-tab-pane" role="tabpanel" aria-labelledby="personal-tab"
+                tabindex="0">
+
+                <!-- PROJECT ROW -->
+                <div class="project-row mb-4">
+                    <!-- E-COMMERCE PLATFORM -->
+                    <div class="project-container">
+                        <h3 class="project-title">E-Commerce Platform</h3>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A full-stack e-commerce platform developed as a final-year project for buying and selling
+                            fruits and vegetables. The platform features separate buyer and seller portals,
+                            allowing customers to browse products, add items to their cart, place orders, make payments,
+                            and arrange deliveries. Sellers can manage their product listings and handle customer orders
+                            through a dedicated dashboard.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Python">
+                                <img class="image" src="images/python.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Flask">
+                                <img class="image" src="images/flask.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="MySQL">
+                                <img class="image" src="images/sql.png">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- INVENTORY MANAGEMENT SYSTEM -->
+                    <div class="project-container">
+                        <h3 class="project-title">Inventory Management System</h3>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A web-based inventory management system developed using React.js and Express.js to simplify
+                            product and inventory operations. The system allows users to add, edit, and delete product
+                            records, while providing a report page to monitor inventory data. React.js handles the
+                            frontend interface, while Express.js powers the backend APIs and CRUD operations.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="React JS">
+                                <img class="image" src="images/react.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="Express JS">
+                                <img class="image" src="images/express-js.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT ROW -->
+                <div class="project-row">
+                    <!-- AFFILIATE WEBSITE -->
+                    <div class="project-container">
+                        <h3 class="project-title" style="margin-bottom: 10px;">Affiliate Product Website</h3>
+
+                        <div style="margin-bottom: 20px;">
+                            <span
+                                style="font-size: 15.5px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                                <i class="fa-solid fa-gamepad me-1" style="color: #2F5BEA;"></i>
+                                Want to visit?
+                            </span>
+                            <a href="https://yeeehaul.vercel.app/" target="_blank"
+                                style="font-weight: 500; font-family: inter; font-size: 15px;">
+                                Click here
+                            </a>
+                        </div>
+
+                        <div id="carouselPersonal_Affiliate" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/affiliate1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/affiliate2.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselPersonal_Affiliate" data-bs-slide-to="0"
+                                    class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselPersonal_Affiliate"
+                                    data-bs-slide-to="1"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A simple affiliate product showcase website designed to display
+                            products in one place. Users can browse available products and visit product
+                            detail pages to view descriptions and access affiliate links to purchase them. The website
+                            features a clean and straightforward interface for an easy browsing experience.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- EMPTY SPACING -->
+                    <div class="project-container" style="background-color: transparent; box-shadow: none;"></div>
+                </div>
+            </div>
+
+            <!-- FUN PROJECTS TAB -->
+            <div class="tab-pane show" id="fun-tab-pane" role="tabpanel" aria-labelledby="fun-tab" tabindex="0">
+
+                <!-- PROJECT ROW -->
+                <div class="project-row">
+                    <!-- DIGITAL FLOWER BOUQUET -->
+                    <div class="project-container">
+                        <h3 class="project-title" style="margin-bottom: 10px;">Digital Flower Bouquet</h3>
+
+                        <div style="margin-bottom: 20px;">
+                            <span
+                                style="font-size: 15.5px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                                <i class="fa-solid fa-gamepad me-1" style="color: #2F5BEA;"></i>
+                                Want to try?
+                            </span>
+                            <a href="https://bouquet4youu.vercel.app/" target="_blank"
+                                style="font-weight: 500; font-family: inter; font-size: 15px;">
+                                Click here
+                            </a>
+                        </div>
+
+                        <div id="carouselFun_Bouquet" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/bouquet1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/bouquet2.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/bouquet3.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselFun_Bouquet" data-bs-slide-to="0"
+                                    class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselFun_Bouquet"
+                                    data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#carouselFun_Bouquet"
+                                    data-bs-slide-to="2"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            An interactive website that allows users to create personalized digital flower bouquets.
+                            Users can customize their bouquets by choosing different flowers, write a
+                            message on a card, and share their creations with someone through
+                            a unique link.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- WHACK A PIMPLE -->
+                    <div class="project-container">
+                        <h3 class="project-title" style="margin-bottom: 10px;">Whack-A-Pimple</h3>
+
+                        <div style="margin-bottom: 20px;">
+                            <span
+                                style="font-size: 15.5px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                                <i class="fa-solid fa-gamepad me-1" style="color: #2F5BEA;"></i>
+                                Want to try?
+                            </span>
+                            <a href="https://whack-a-pimple.vercel.app/" target="_blank"
+                                style="font-weight: 500; font-family: inter; font-size: 15px;">
+                                Click here
+                            </a>
+                        </div>
+
+                        <div id="carouselFun_Whack" class="carousel slide project-carousel">
+
+                            <!-- Images -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="images/whack1.png">
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="images/whack2.png">
+                                </div>
+                            </div>
+
+                            <!-- Dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselFun_Whack" data-bs-slide-to="0"
+                                    class="active" aria-current="true"></button>
+                                <button type="button" data-bs-target="#carouselFun_Whack" data-bs-slide-to="1"></button>
+                            </div>
+
+                        </div>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;"><i
+                                class="fa-solid fa-align-left me-2" style="color: #2F5BEA;"></i>Project
+                            Description</span>
+                        <p class="project-desc">
+                            A fun browser-based arcade game inspired by the classic Whack-a-Mole concept.
+                            Players earn points by popping pimples, which require two hits, and blackheads, which only
+                            need one.
+                            However, players must avoid the ducks, as hitting one will end the game.
+                        </p>
+
+                        <span style="font-size: 20px; font-weight: 700; font-family: space grotesk; color: #1a1a1a;">
+                            <i class="fa-solid fa-layer-group me-2" style="color: #2F5BEA;"></i>
+                            Tech Stack
+                        </span>
+                        <div class="tech-stack">
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HTML">
+                                <img class="image" src="images/html.webp">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="CSS">
+                                <img class="image" src="images/css.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                title="JavaScript">
+                                <img class="image" src="images/javascript.png">
+                            </button>
+                            <button type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Bootstrap">
+                                <img class="image" src="images/bootstrap.png">
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const tabTitle = document.getElementById("tab-title");
+        const tabs = document.querySelectorAll('[data-bs-toggle="tab"]');
+
+        tabs.forEach(tab => {
+            tab.addEventListener("shown.bs.tab", function () {
+                const title = this.textContent
+                    .replace(/[\[\]]/g, "")
+                    .trim();
+
+                tabTitle.innerHTML = `<span class="highlight">${title}</span> Projects`;
+            });
+        });
+
+        // Tooltip
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        [...tooltipTriggerList].forEach(tooltipTriggerEl => {
+            new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+
+</html>
