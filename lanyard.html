@@ -4,24 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Space Grotesk + Inter + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&display=swap"
-    rel="stylesheet">
-
-  <!-- Fontawsome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <title>Aileen</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: transparent;
@@ -29,36 +20,17 @@
       font-family: system-ui, -apple-system, sans-serif;
       height: 100vh;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    /* Portfolio Background Content */
-    .hero-text {
-      text-align: center;
-      opacity: 0.25;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .hero-text h1 {
-      font-size: 4rem;
-      letter-spacing: -0.03em;
-    }
-
-    /* SVG Strap Layer */
     #lanyard-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 10;
     }
 
-    /* Draggable ID Badge */
     #badge {
       position: fixed;
       top: 0;
@@ -68,7 +40,6 @@
       background: linear-gradient(145deg, #1e222b, #14171d);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 18px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -79,13 +50,12 @@
       z-index: 20;
       transform-origin: top center;
       will-change: transform;
+      /* hidden above the screen until the script places it */
+      transform: translateY(-200vh);
     }
 
-    #badge:active {
-      cursor: grabbing;
-    }
+    #badge:active { cursor: grabbing; }
 
-    /* Lanyard Punch Slot & Clip */
     .punch-hole {
       width: 44px;
       height: 10px;
@@ -98,48 +68,37 @@
     .avatar {
       width: 140px;
       height: 140px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #ec4899);
       margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1.8rem;
-      color: white;
     }
 
     .avatar img {
-      border-radius: 999px;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
 
-    .info {
-      text-align: center;
-    }
+    .info { text-align: center; }
 
     .info h2 {
       font-size: 1.25rem;
       margin-bottom: 8px;
-      font-family: space grotesk;
+      font-family: 'Space Grotesk', sans-serif;
       font-weight: 600;
     }
 
     .info p {
       font-size: 0.85rem;
       color: #c6c6c6;
-      font-family: inter;
+      font-family: Inter, sans-serif;
       font-weight: 500;
     }
 
     .badge-footer {
       display: flex;
       justify-content: center;
-      align-items: center;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       padding-top: 12px;
-      font-size: 0.75rem;
-      color: #6b7280;
-      font-family: monospace;
       gap: 30px;
     }
 
@@ -150,32 +109,20 @@
       padding: 4px 4px 3.5px;
       border-radius: 5px;
     }
-
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: #10b981;
-      border-radius: 50%;
-      margin-right: 6px;
-    }
   </style>
 </head>
 
 <body>
-  <!-- SVG used to draw the flexible strap -->
   <svg id="lanyard-canvas">
-    <path id="strap-shadow" stroke="rgba(0,0,0,0.4)" stroke-width="18" fill="none" stroke-linecap="round" />
     <path id="strap" stroke="#6366f1" stroke-width="16" fill="none" stroke-linecap="round" />
     <circle id="clip" r="8" fill="#d1d5db" stroke="#4b5563" stroke-width="2" />
   </svg>
 
-  <!-- The ID Card -->
   <div id="badge">
     <div>
       <div class="punch-hole"></div>
       <div class="avatar">
-        <img src="images/PORTFOLIO IMAGE.jpeg" width="100%" alt="">
+        <img src="images/PORTFOLIO IMAGE.jpeg" alt="Aileen B. Sugiarto">
       </div>
       <div class="info">
         <h2>Aileen B. Sugiarto</h2>
@@ -183,13 +130,13 @@
       </div>
     </div>
     <div class="badge-footer">
-      <a href="https://www.linkedin.com/in/aileen-sugiarto-b1598b274/" target="_blank">
+      <a href="https://www.linkedin.com/in/aileen-sugiarto-b1598b274/" target="_blank" aria-label="LinkedIn">
         <i class="fa-brands fa-linkedin"></i>
       </a>
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aileensugiarto07@gmail.com" target="_blank">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aileensugiarto07@gmail.com" target="_blank" aria-label="Email">
         <i class="fa-solid fa-envelope"></i>
       </a>
-      <a href="https://www.instagram.com/aileendotcom_" target="_blank">
+      <a href="https://www.instagram.com/aileendotcom_" target="_blank" aria-label="Instagram">
         <i class="fa-brands fa-instagram"></i>
       </a>
     </div>
@@ -198,131 +145,95 @@
   <script>
     const badge = document.getElementById('badge');
     const strap = document.getElementById('strap');
-    const strapShadow = document.getElementById('strap-shadow');
     const clip = document.getElementById('clip');
 
-    // Anchor point at top of screen
-    let anchor = {
-      x: window.innerWidth / 2,
-      y: -70
-    };
+    const CARD_W = 240, CARD_H = 340;
+    const gravity = 0.85, stiffness = 0.08, damping = 0.94;
+    const anchor = { x: 0, y: -10 }; // top edge of the frame
+    let scale = 1, restLength = 150;
 
-    // Start badge high above the screen so it drops in on load
-    let pos = {
-      x: window.innerWidth / 2 + 60,
-      y: -400
-    };
-    let vel = {
-      x: 0,
-      y: 0
-    };
+    // Shrink the card and strap to fit whatever space the frame has
+    function layout() {
+      const w = window.innerWidth, h = window.innerHeight;
+      scale = Math.min(1, w / 290, h / 470);
+      restLength = Math.max(40, Math.min(170, h - CARD_H * scale - 40));
+      anchor.x = w / 2;
+      strap.setAttribute('stroke-width', 16 * scale);
+      clip.setAttribute('r', 8 * scale);
+    }
+    layout();
+    window.addEventListener('resize', layout);
 
-    // Physics tuning parameters
-    const restLength = 190; // Length of the lanyard strap
-    const gravity = 0.85; // Downward pull
-    const stiffness = 0.08; // Spring tension of the strap
-    const damping = 0.94; // Air resistance / friction (0.90 - 0.98)
-
+    // Start completely above the screen so it drops in
+    let pos = { x: anchor.x + 40 * scale, y: -CARD_H * scale - 30 };
+    let vel = { x: 0, y: 0 };
     let isDragging = false;
-    let dragOffset = {
-      x: 0,
-      y: 0
-    };
-    let lastMouse = {
-      x: 0,
-      y: 0
-    };
+    let dragOffset = { x: 0, y: 0 };
+    let lastMouse = { x: 0, y: 0 };
 
-    window.addEventListener('resize', () => {
-      anchor.x = window.innerWidth / 2;
-    });
-
-    // Pointer Events (works for both mouse and touch)
     badge.addEventListener('pointerdown', (e) => {
       if (e.target.closest('a')) return;
-
       isDragging = true;
       badge.setPointerCapture(e.pointerId);
-
-      dragOffset.x = e.clientX - pos.x;
-      dragOffset.y = e.clientY - pos.y;
-
-      lastMouse = {
-        x: e.clientX,
-        y: e.clientY
-      };
-
-      vel = {
-        x: 0,
-        y: 0
-      };
+      dragOffset = { x: e.clientX - pos.x, y: e.clientY - pos.y };
+      lastMouse = { x: e.clientX, y: e.clientY };
+      vel = { x: 0, y: 0 };
     });
 
     window.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       pos.x = e.clientX - dragOffset.x;
       pos.y = e.clientY - dragOffset.y;
-
-      // Track throw velocity
       vel.x = (e.clientX - lastMouse.x) * 0.45;
       vel.y = (e.clientY - lastMouse.y) * 0.45;
-      lastMouse = {
-        x: e.clientX,
-        y: e.clientY
-      };
+      lastMouse = { x: e.clientX, y: e.clientY };
     });
 
-    window.addEventListener('pointerup', () => {
-      isDragging = false;
-    });
+    const release = () => { isDragging = false; };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
 
     function animate() {
       if (!isDragging) {
-        // Apply gravity
         vel.y += gravity;
 
-        // Calculate vector from anchor to badge top-center
         const dx = pos.x - anchor.x;
         const dy = pos.y - anchor.y;
         const distance = Math.hypot(dx, dy);
 
-        // Apply spring force when stretched past restLength
-        if (distance > restLength) {
+        // Strap only pulls once the card is below the anchor
+        if (dy > 0 && distance > restLength) {
           const force = (distance - restLength) * stiffness;
-          const nx = dx / distance;
-          const ny = dy / distance;
-          vel.x -= nx * force;
-          vel.y -= ny * force;
+          vel.x -= (dx / distance) * force;
+          vel.y -= (dy / distance) * force;
         }
 
-        // Apply damping and update position
         vel.x *= damping;
         vel.y *= damping;
         pos.x += vel.x;
         pos.y += vel.y;
+
+        // Never let the bounce cut off the bottom of the card
+        const floor = window.innerHeight - CARD_H * scale - 8;
+        if (pos.y > floor) {
+          pos.y = floor;
+          vel.y *= -0.3;
+        }
       }
 
-      // Tilt the card naturally based on horizontal swing & velocity
       const dx = pos.x - anchor.x;
-      const dy = Math.max(pos.y - anchor.y, 1);
+      const dy = Math.max(pos.y - anchor.y, restLength);
       const swingAngle = Math.atan2(dx, dy) * (180 / Math.PI);
       const tilt = Math.max(-35, Math.min(35, -swingAngle * 0.55 + vel.x * 0.6));
 
-      // Position badge (pos.x, pos.y represents the top-center punch hole)
-      const badgeWidth = badge.offsetWidth;
-      badge.style.transform = `translate3d(${pos.x - badgeWidth / 2}px, ${pos.y}px, 0) rotate(${tilt}deg)`;
+      badge.style.transform =
+        `translate3d(${pos.x - CARD_W / 2}px, ${pos.y}px, 0) rotate(${tilt}deg) scale(${scale})`;
 
-      // Draw curved quadratic Bezier strap from anchor to punch hole
       const midX = (anchor.x + pos.x) / 2 + vel.x * 1.5;
       const midY = (anchor.y + pos.y) / 2;
-      const pathData = `M ${anchor.x} ${anchor.y} Q ${midX} ${midY} ${pos.x} ${pos.y + 8}`;
-
-      strap.setAttribute('d', pathData);
-      strapShadow.setAttribute('d', pathData);
-
-      // Update metal clip circle at the top of the card
+      strap.setAttribute('d', `M ${anchor.x} ${anchor.y} Q ${midX} ${midY} ${pos.x} ${pos.y + 8 * scale}`);
       clip.setAttribute('cx', pos.x);
-      clip.setAttribute('cy', pos.y + 6);
+      clip.setAttribute('cy', pos.y + 6 * scale);
 
       requestAnimationFrame(animate);
     }

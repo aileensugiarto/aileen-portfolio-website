@@ -212,9 +212,34 @@
                 padding: 30px 18px;
             }
 
+            .main>.row {
+                align-items: center;
+                flex-wrap: nowrap;
+            }
+
+            .main>.row>.col-8 {
+                width: 65%;
+                flex: 0 0 65%;
+            }
+
+            .main>.row>.col-4 {
+                width: 35%;
+                flex: 0 0 35%;
+            }
+
             .main h1 {
                 font-size: 38px !important;
                 margin-bottom: 18px !important;
+            }
+
+            .lanyard-container {
+                height: 300px;
+                margin-top: 0;
+            }
+
+            .lanyard-frame {
+                width: 100%;
+                height: 100%;
             }
 
             .role-container {
@@ -325,13 +350,78 @@
                 padding: 6px 12px;
             }
         }
+
+        /* Phones and small tablets: same layout from 767px down */
+        @media (max-width: 767px) {
+            .main>.row {
+                display: grid;
+                grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+                grid-template-rows: 1fr auto auto 1fr auto;
+                column-gap: 12px;
+                margin: 0;
+            }
+
+            .main>.row>.col-8 {
+                display: contents;
+            }
+
+            .main>.row h1 {
+                grid-column: 1;
+                grid-row: 2;
+                text-align: center;
+                font-size: clamp(32px, 8vw, 46px) !important;
+                margin: 0 0 16px !important;
+            }
+
+            /* puts "Aileen" on its own line */
+            .main>.row h1 span {
+                display: block;
+            }
+
+            .role-container {
+                grid-column: 1;
+                grid-row: 3;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .main>.row>.col-4 {
+                grid-column: 2;
+                grid-row: 1 / 5;
+                width: auto;
+                margin: 0;
+                padding: 0;
+            }
+
+            .lanyard-container {
+                height: 380px;
+                margin-top: -40px;
+            }
+
+            .lanyard-frame {
+                height: 100%;
+            }
+
+            .about {
+                grid-column: 1 / -1;
+                grid-row: 5;
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .lanyard-container {
+                height: 330px;
+                margin-top: -30px;
+            }
+        }
     </style>
 </head>
 
 <body>
     <main class="main">
         <div class="row g-2">
-            <div class="col-lg-7">
+            <div class="col-lg-7 col-8">
                 <h1
                     style="font-family: space grotesk; font-size: 56px; font-weight: 700; margin-bottom: 15px; color: #1a1a1a;">
                     Hello, I'm <span style="color: black;">Aileen</span> </h1>
@@ -361,7 +451,7 @@
 
             </div>
 
-            <div class="col-lg-5 d-none d-lg-block">
+            <div class="col-lg-5 col-4">
                 <div class="lanyard-container">
                     <iframe src="lanyard.html" title="Interactive ID Lanyard" class="lanyard-frame">
                     </iframe>
